@@ -3046,6 +3046,14 @@ renderXReferenceExplore=function(){
 };
 
 
+// Safari start page: expose the five preloaded local search-history entries.
+function renderSafari(){
+ const history=state.browser?.history||[];
+ const rows=history.map((item,i)=>`<div class="safari-history-row"><span class="safari-history-icon">⌕</span><span class="safari-history-copy"><strong>${esc(item.url||'')}</strong><small>11月20日 · 搜索历史</small></span></div>`).join('');
+ return `<div class="app-page">${renderHeader('Safari','‹','')}<div class="app-scroll"><div class="safari-start"><div class="safari-compass">🧭</div><input class="search-input" id="safariSearch" placeholder="搜索或输入网站名称"><div class="safari-fav-title">收藏夹</div><div class="safari-favorites">${[['X','𝕏','x'],['Threads','@','threads'],['Instagram','◎','instagram-feed'],['TikTok','♪','tiktok']].map(([n,i,app])=>`<button data-app="${app}"><span>${i}</span><small>${n}</small></button>`).join('')}</div><div class="safari-history"><div class="safari-history-heading"><strong>历史记录</strong><span>${history.length}</span></div>${rows||empty('暂无搜索历史')}</div><div class="safari-private-note">标签页与书签仅在此模拟器内展示</div></div></div></div>`;
+}
+
+
 /* Shared data-only contract. Model output is never evaluated as JavaScript. */
 (function(root){
  const str=(maxLength=4000)=>({type:'string',maxLength}),ref=str(100),platform={type:'string',enum:['KakaoTalk','Instagram','X','Threads','TikTok','Weverse']},accountIndex={type:'integer',minimum:0,maximum:99};
