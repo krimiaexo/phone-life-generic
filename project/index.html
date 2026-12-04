@@ -2877,6 +2877,8 @@ Object.assign(STORY_MODES,{semi:'自由生活',au:'自定义世界',realistic:'�
 const templateOriginalInitializeStory=initializeStory;
 initializeStory=function(){
  const fresh=!state.templateConfigured&&!state.story?.configured;
+ // initializeWorld can call initializeStory before initializeCreators; make Weverse state available first.
+ initializeWeverse();
  templateOriginalInitializeStory();
  if(fresh){const s=storyState();Object.assign(s.player,CONFIG.template.player);state.profileName=s.player.stageName;state.profileBio=CONFIG.template.profileBio;Object.assign(state.weverse.profile,{name:s.player.stageName,bio:CONFIG.template.profileBio,community:s.player.groupName||'我的社区'});state.deviceSecurity||={pin:templateDefaultPin()};
   for(const person of CONFIG.template.contacts){const c=storyRegisterCharacter({...person,id:'custom-'+person.key});c.bio=person.bio||'';c.userEdited=true;}
