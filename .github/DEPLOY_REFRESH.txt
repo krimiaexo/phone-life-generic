@@ -1,0 +1,1 @@
+Trigger a fresh GitHub Pages deployment using the updated unique artifact-name workflow.
