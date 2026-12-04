@@ -174,3 +174,11 @@ renderXReferenceExplore=function(){
  const posts=seedPosts('X').filter(p=>(p.text+' '+p.display+' '+p.handle).toLowerCase().includes(q));
  return xRefShell(`<div class="xr-search-box">${input('xrSearchInput','搜索账号或动态',query)}</div><h2 class="section-title">互关账号</h2>${people.map(p=>`<button class="list-row" data-action="visit-profile" data-platform="X" data-handle="${esc(p.handle)}">${friendAvatarHtml({name:p.name})}<span class="list-main"><strong>${esc(p.name)}</strong><small>@${esc(p.handle)} · 互相关注</small></span></button>`).join('')||empty('没有匹配的互关账号')}<h2 class="section-title">帖子</h2>${posts.map(p=>renderXReferencePost(p)).join('')||empty('没有匹配的动态')}`,'search','探索');
 };
+
+
+// Safari start page: expose the five preloaded local search-history entries.
+function renderSafari(){
+ const history=state.browser?.history||[];
+ const rows=history.map((item,i)=>`<div class="safari-history-row"><span class="safari-history-icon">⌕</span><span class="safari-history-copy"><strong>${esc(item.url||'')}</strong><small>11月20日 · 搜索历史</small></span></div>`).join('');
+ return `<div class="app-page">${renderHeader('Safari','‹','')}<div class="app-scroll"><div class="safari-start"><div class="safari-compass">🧭</div><input class="search-input" id="safariSearch" placeholder="搜索或输入网站名称"><div class="safari-fav-title">收藏夹</div><div class="safari-favorites">${[['X','𝕏','x'],['Threads','@','threads'],['Instagram','◎','instagram-feed'],['TikTok','♪','tiktok']].map(([n,i,app])=>`<button data-app="${app}"><span>${i}</span><small>${n}</small></button>`).join('')}</div><div class="safari-history"><div class="safari-history-heading"><strong>历史记录</strong><span>${history.length}</span></div>${rows||empty('暂无搜索历史')}</div><div class="safari-private-note">标签页与书签仅在此模拟器内展示</div></div></div></div>`;
+}
